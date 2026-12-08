@@ -54,6 +54,7 @@ void BmpImage::Save(const std::filesystem::path& path) const {
     uint32_t img_sz = ((width_ * 3 + 3) / 4) * 4 * height_;
     uint32_t file_sz = 54 + img_sz;
 
+    //heading
     uint16_t magic = 0x4D42, res = 0;
     uint32_t offset = 54;
     f.write((char*)&magic, 2);
