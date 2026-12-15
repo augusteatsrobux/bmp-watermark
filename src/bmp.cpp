@@ -17,6 +17,9 @@ void BmpImage::Load(const std::filesystem::path& path) {
     uint16_t magic; f.read((char*)&magic, 2);
     if (magic != 0x4D42) throw std::runtime_error("Not a BMP");
 
+    f.seekg(10); uint32_t offset, hdr_sz;
+    f.read((char*)&offset, 4);
+
     f.seekg(18); int32_t w, h;
     f.read((char*)&w, 4); f.read((char*)&h, 4);
     if (w <= 0 || h == 0) throw std::runtime_error("Bad dimensions");
@@ -27,7 +30,7 @@ void BmpImage::Load(const std::filesystem::path& path) {
     f.seekg(30); uint32_t comp; f.read((char*)&comp, 4);
     if (comp != 0) throw std::runtime_error("Compressed");
 
-    f.seekg(54);
+    cppf.seekg(offset);
     width_ = w; height_ = (h < 0) ? -h : h;
     bool top_down = (h < 0);
     frame_.resize(width_ * height_);
