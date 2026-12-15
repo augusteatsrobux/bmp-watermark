@@ -20,3 +20,27 @@ target_compile_options(watermark PRIVATE
     -Wextra
     -Wpedantic
 )
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_executable(test_watermark
+        tests/test_watermark.cpp
+        src/bmp.cpp
+        src/watermark.cpp
+    )
+
+    target_include_directories(test_watermark PRIVATE include)
+
+    target_compile_options(test_watermark PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+    )
+
+    add_test(NAME watermark_test COMMAND test_watermark)
+
+    set_tests_properties(watermark_test PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    )
+endif()
