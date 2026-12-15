@@ -30,7 +30,7 @@ void BmpImage::Load(const std::filesystem::path& path) {
     f.seekg(30); uint32_t comp; f.read((char*)&comp, 4);
     if (comp != 0) throw std::runtime_error("Compressed");
 
-    cppf.seekg(offset);
+    f.seekg(offset);
     width_ = w; height_ = (h < 0) ? -h : h;
     bool top_down = (h < 0);
     frame_.resize(width_ * height_);
