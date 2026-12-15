@@ -17,7 +17,7 @@ void BmpImage::Load(const std::filesystem::path& path) {
     uint16_t magic; f.read((char*)&magic, 2);
     if (magic != 0x4D42) throw std::runtime_error("Not a BMP");
 
-    f.seekg(10); uint32_t offset, hdr_sz;
+    f.seekg(10); uint32_t offset;
     f.read((char*)&offset, 4);
 
     f.seekg(18); int32_t w, h;
